@@ -1,0 +1,13 @@
+{
+  "SLUS-21050": {
+    "developers": ["Criterion Games"],
+    "release_date": "2004-09-07",
+    "rating": {"score": 93, "source": "Metacritic (referencia PCSX2 Wiki)", "votes": null},
+    "sources": [{"provider":"PCSX2 Wiki","url":"https://wiki.pcsx2.net/SLUS-21050","fields":["developers","release_date","rating"],"rights":"Solo hechos y referencia; no se copia la descripción ni imágenes."}]
+  },
+  "SLES-52584": {
+    "developers": ["Criterion Games"],
+    "release_date": "2004-09-10",
+    "sources": [{"provider":"PCSX2 Wiki","url":"https://wiki.pcsx2.net/SLUS-21050","fields":["developers","release_date"],"rights":"Solo hechos y referencia; no se copia la descripción ni imágenes."}]
+  }
+}

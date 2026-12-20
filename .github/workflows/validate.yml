@@ -1,0 +1,26 @@
+name: Validate OPC2 API (demo only)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/prepare_site.py --mode demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opc2-api-demo
+          path: public/
+          if-no-files-found: error
+          retention-days: 7

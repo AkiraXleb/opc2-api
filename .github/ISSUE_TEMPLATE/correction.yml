@@ -1,0 +1,65 @@
+name: Corregir información de un juego
+description: Propón un cambio con evidencia verificable.
+title: "[Corrección]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No compartas información privada, claves, enlaces a ROMs ni material protegido para descargar. Una propuesta no cambia el catálogo automáticamente.
+  - type: input
+    id: serial
+    attributes:
+      label: Serial de la edición
+      placeholder: SLUS-21050
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión del catálogo
+      placeholder: "Identificador de versión (si aparece en la app)"
+  - type: dropdown
+    id: field
+    attributes:
+      label: Campo incorrecto
+      options:
+        - name
+        - region
+        - developers
+        - players
+        - rating
+        - release_date
+        - media.cover_2d
+        - media.cover_3d
+        - media.screenshots
+        - media.logo
+        - media.background
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Valor actual
+    validations:
+      required: false
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Valor propuesto
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Fuente de evidencia (URL)
+      description: Enlace a una fuente verificable y, para material multimedia, permiso de uso.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmación
+      options:
+        - label: Entiendo que la propuesta es pública y requiere aprobación manual.
+          required: true

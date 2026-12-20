@@ -1,0 +1,22 @@
+name: Validate and generate demo
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/build.py --input data/demo.yaml --enrichment data/demo-enrichment.json --provider "PCSX2 Wiki" --source-url "https://wiki.pcsx2.net/SLUS-21050" --rights "Hechos de ejemplo; sin imágenes ni textos copiados"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opc2-api-demo
+          path: public
+          include-hidden-files: true

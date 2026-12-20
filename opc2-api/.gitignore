@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+public/
+data/GameIndex.yaml
+data/approved-enrichment.json

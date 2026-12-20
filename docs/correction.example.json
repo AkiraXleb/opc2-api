@@ -1,0 +1,13 @@
+{
+  "serial": "DEMO-00001",
+  "field": "players",
+  "value": 3,
+  "issue": "https://github.com/OWNER/REPO/issues/1",
+  "evidence": "https://example.invalid/",
+  "reviewed_by": "maintainer",
+  "source": {
+    "provider": "OPC2 demo ficticio",
+    "url": "https://example.invalid/",
+    "rights": "Datos ficticios; ejemplo de formato, no revisión real."
+  }
+}

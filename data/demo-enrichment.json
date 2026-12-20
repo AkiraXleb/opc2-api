@@ -1,0 +1,16 @@
+{
+  "DEMO-00001": {
+    "developers": ["Estudio ficticio"],
+    "release_date": "2004-09-07",
+    "release_date_scope": "unspecified",
+    "players": {"total_max": 2},
+    "rating": {"score": 93, "source": "Valor de demostración ficticio", "votes": null},
+    "sources": [{"provider": "OPC2 demo ficticio", "url": "https://example.invalid/", "fields": ["developers", "release_date", "release_date_scope", "players", "rating"], "rights": "Datos ficticios creados exclusivamente para demostrar el formato."}]
+  },
+  "DEMO-00002": {
+    "developers": ["Estudio ficticio"],
+    "release_date": "2004-09-10",
+    "release_date_scope": "unspecified",
+    "sources": [{"provider": "OPC2 demo ficticio", "url": "https://example.invalid/", "fields": ["developers", "release_date", "release_date_scope"], "rights": "Datos ficticios creados exclusivamente para demostrar el formato."}]
+  }
+}

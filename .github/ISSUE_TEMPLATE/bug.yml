@@ -1,0 +1,23 @@
+name: Reportar problema de la API
+description: Informa fallos del servicio, Explorer o sincronización.
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: ¿Qué pasó?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Pasos para reproducir
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión del catálogo
+  - type: markdown
+    attributes:
+      value: No incluyas tokens, contraseñas ni información personal.
