@@ -2,7 +2,7 @@
 
 El catálogo privado de revisión se cruzó con las siguientes fuentes. Enumerarlas no constituye autorización para redistribuir sus datos, ni confirma exactitud por edición o disponibilidad de imágenes.
 
-La beta pública usa solo PCSX2, Wikidata, MADB, GDX-X, GameDB-PS2, PlayStation Datacenter, RCGS Collection, Wikipedia y Tom-Bruise (`config/public-beta.json`, decisión del mantenedor del 27-12-2026). No incluye carátulas ni enlaces de xlenore, Luden02 o Libretro. Donde la tabla dice «beta privada», describe la revisión local.
+La beta pública usa solo PCSX2, Wikidata, MADB, GDX-X, GameDB-PS2, PlayStation Datacenter, RCGS Collection, Wikipedia y Tom-Bruise (`config/public-beta.json`, decisión del mantenedor del 27-12-2026). No incluye carátulas ni enlaces a imágenes de xlenore, Luden02 o Libretro. El Explorer permite que cada visitante escriba su propia dirección de carátulas y enlaza las instrucciones de xlenore; esa dirección solo se guarda en su navegador. Donde la tabla dice «beta privada», describe la revisión local.
 
 | Fuente | Estado / condición |
 |---|---|

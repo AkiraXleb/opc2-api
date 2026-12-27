@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27 — User-supplied cover addresses in the Explorer
+
+- Let each visitor enter a cover address with `${serial}`, stored only in their browser, with a link to the xlenore/ps2-covers instructions and a notice. The catalog still contains no covers.
+
 ## 2026-12-27 — Public beta with real metadata
 
 - Add a public beta builder limited to the sources in `config/public-beta.json`, with data licences, public wording and a check that stops the build if private content remains.
