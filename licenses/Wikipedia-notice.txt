@@ -1,0 +1,5 @@
+Wikipedia y sus colaboradores.
+Licencia: Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+Páginas consultadas el 2026-12-27: listas de juegos de PlayStation 2 de Wikipedia en inglés y en japonés. Cada dato enlaza la revisión exacta de la página y su historial de autores.
+Cambios: OPC2 API seleccionó y normalizó fechas de publicación y desarrolladores, y los relacionó con ediciones por título. No se copian textos ni imágenes.
+Los datos se rotulan «(sin contrastar)». Los datos tomados de Wikipedia se ofrecen bajo la misma licencia.

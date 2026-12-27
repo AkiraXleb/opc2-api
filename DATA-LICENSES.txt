@@ -1,0 +1,43 @@
+OPC2 API · Licencias y condiciones de los datos / Data licences
+
+La licencia PolyForm Noncommercial del archivo LICENSE cubre solo el código y la documentación de OPC2 API.
+Los datos conservan las condiciones de cada fuente. Cada ficha indica qué fuente aporta cada campo.
+The LICENSE file covers the OPC2 API code only. Data keeps the terms of each source, named per field in every record.
+
+pcsx2: maintainer_positive_upstream_pending
+  Créditos / Credits: PCSX2; SonyIndex; SerialStation; PSX Datacenter; Redump
+  https://github.com/PCSX2/pcsx2/blob/master/bin/resources/GameIndex.yaml
+wikidata: CC0-1.0
+  Créditos / Credits: Wikidata contributors
+  https://www.wikidata.org/wiki/Wikidata:Data_access
+madb: CC-BY-4.0-compatible
+  Créditos / Credits: Agency for Cultural Affairs, MADB Lab; Media Arts Database contributors; RCGS Collection when applicable
+  https://mediag.bunka.go.jp/madb_lab/user_terms/
+gdx: includes_uncorroborated_facts
+  Créditos / Credits: GDX-X; Redump; PlayStation Datacenter; ScreenScraper
+  https://github.com/GDX-X/OPL-Games-Infos-Database-Project
+gamedb: includes_uncorroborated_facts
+  Créditos / Credits: Niema Moshiri y colaboradores; GameFAQs; MiSTer Addons; PlayStation Datacenter; Redump; VGCollect
+  https://github.com/niemasd/GameDB-PS2
+psxdc: includes_uncorroborated_facts
+  Créditos / Credits: PlayStation Datacenter y colaboradores
+  https://psxdatacenter.com/main.html
+rcgs: CC0-1.0
+  Créditos / Credits: RCGS Collection — Ritsumeikan Center for Game Studies, Ritsumeikan University
+  https://collection.rcgs.jp/page/about
+wikipedia: CC-BY-SA-4.0-shared
+  Créditos / Credits: Wikipedia y sus colaboradores
+  https://en.wikipedia.org/wiki/List_of_PlayStation_2_games
+tom: GPL-3.0-upstream-unconfirmed
+  Créditos / Credits: Tom-Bruise; Veritas83 / VTSTech; ScreenScraper
+  https://github.com/Tom-Bruise/PS2-OPL-CFG-Database
+
+GPL-3.0: PCSX2, GameDB-PS2 y Tom-Bruise. Texto en licenses/GPL-3.0.txt.
+GDX-X: permiso para metadatos seleccionados en proyectos de PS2 no comerciales.
+Wikipedia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+MADB: condiciones compatibles con CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Wikidata y RCGS Collection: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+Los derechos de las fuentes originales citadas por los mantenedores siguen sin confirmarse en algunos casos.
+No se incluyen carátulas, ROM, BIOS ni otros medios de terceros.
+
+Los creadores de una fuente pueden pedir la baja en retirada.html / Source owners can opt out in retirada.html

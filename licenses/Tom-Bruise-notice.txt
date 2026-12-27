@@ -1,0 +1,6 @@
+Tom-Bruise — PS2-OPL-CFG-Database: https://github.com/Tom-Bruise/PS2-OPL-CFG-Database
+Licencia declarada en el repositorio: GPL-3.0. Texto: GPL-3.0.txt
+Base original: Veritas83 / VTSTech, PS2-OPL-CFG. Datos ampliados por Tom-Bruise con ScreenScraper: https://www.screenscraper.fr/
+Cambios: OPC2 API seleccionó y normalizó el máximo de jugadores de algunas ediciones. No se copian descripciones, imágenes ni calificaciones.
+Las condiciones de ScreenScraper están pendientes de confirmar. Los datos se rotulan «(sin contrastar)».
+Quien mantenga cualquiera de estas fuentes puede pedir su baja; se retirarán sus datos.

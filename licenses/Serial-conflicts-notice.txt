@@ -1,0 +1,6 @@
+Revisión por serial de conflictos históricos de PS2 — 22-12-2026
+
+PlayStation Datacenter (https://psxdatacenter.com/main.html) conserva la atribución del dato factual de la ficha exacta PS2. Los valores contrastados se registran junto al serial, mercado, fecha y enlace de verificación. GDX-X y GameDB-PS2 mantienen sus condiciones y créditos previos, incluido el aviso GPL-3.0 de GameDB.
+Wikidata contributors, datos estructurados CC0-1.0 (https://www.wikidata.org/wiki/Wikidata:Data_access): cuando su declaración regional PS2 de precisión diaria coincide con la ficha de publicación del serial, se conserva el recurso y la declaración utilizada, así como el alcance de la fecha.
+Las fichas de publicación de GameFAQs (https://gamefaqs.gamespot.com/) se consultaron como contraste de hechos de fuentes previamente revisadas. La selección conserva las URL de comprobación y, cuando consta en ambas fichas, el código de barras correspondiente al paquete. No se incorpora una base de datos de GameFAQs ni se modifica su estado de derechos. Las publicaciones originales de editores y los registros de empresas corroboran los hechos concretos enlazados. No se reproducen textos editoriales, manuales ni medios de terceros.
+Selección y normalización efectuadas por OPC2 API. Los valores y conflictos alternativos se conservan en el registro de revisión.

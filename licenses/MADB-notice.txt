@@ -1,0 +1,8 @@
+Fuente / Source: Agency for Cultural Affairs, MADB Lab (https://mediag.bunka.go.jp/madb_lab/).
+Media Arts Database (https://mediaarts-db.artmuseums.go.jp/).
+Metadatos de fechas de publicación, máximos registrados de jugadores y créditos explícitos de desarrollo de paquetes físicos PS2 de Japón, seleccionados y normalizados por OPC2 API.
+Condiciones de uso compatibles con CC BY 4.0: https://mediag.bunka.go.jp/madb_lab/user_terms/
+Licencia: https://creativecommons.org/licenses/by/4.0/
+Se conservan los enlaces directos a MADB y RCGS por edición. Los cambios son de OPC2 API y no representan respaldo institucional.
+Metadatos de origen: RCGS Collection (Ritsumeikan Center for Game Studies), CC0: https://collection.rcgs.jp/page/about
+Los derechos de terceros se conservan; quedan fuera de esta revisión imágenes, marcas, textos expresivos y demás contenidos.

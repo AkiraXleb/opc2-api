@@ -1,0 +1,13 @@
+Atribución de metadatos seleccionados de ediciones PS2
+
+GDX-X — OPL-Games-Infos-Database-Project: https://github.com/GDX-X/OPL-Games-Infos-Database-Project
+Permiso del mantenedor para extraer, normalizar y redistribuir metadatos seleccionados en JSON de proyectos PS2 no comerciales. Fuentes anteriores citadas por GDX-X: Redump, PlayStation Datacenter, ScreenScraper.
+
+Niema Moshiri y colaboradores — GameDB-PS2: https://github.com/niemasd/GameDB-PS2
+GPL-3.0, conservar la licencia y atribución de los datos derivados cuando corresponda. Texto de GPL-3.0: GPL-3.0.txt; licencia original: https://github.com/niemasd/GameDB-PS2/blob/main/LICENSE
+Fuentes citadas por GameDB-PS2: GameFAQs, MiSTer Addons, PlayStation Datacenter, Redump y VGCollect.
+
+PlayStation Datacenter — https://psxdatacenter.com/main.html
+Reconocimiento por los valores factuales contrastados de sus fichas PS2; cada fuente conserva el enlace directo al serial. Se mantiene el alcance limitado a datos factuales explícitos; no se incorporan imágenes, manuales, descripciones ni calificaciones. Los derechos de terceros y los permisos pendientes se conservan.
+
+Selección, cotejo por serial/título/región y normalización por OPC2 API. Los datos de terceros conservan sus condiciones; la licencia PolyForm de OPC2 API corresponde a su código y documentación propios.
