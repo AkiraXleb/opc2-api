@@ -1,0 +1,14 @@
+{
+  "pcsx2": {"enabled": true, "kind": "identity", "status": "maintainer_positive_upstream_pending", "credit": "PCSX2; SonyIndex; SerialStation; PSX Datacenter; Redump", "url": "https://github.com/PCSX2/pcsx2/blob/master/bin/resources/GameIndex.yaml"},
+  "wikidata": {"enabled": true, "kind": "structured_facts", "status": "CC0-1.0", "credit": "Wikidata contributors", "url": "https://www.wikidata.org/wiki/Wikidata:Data_access"},
+  "xlenore": {"enabled": true, "kind": "external_cover_links", "status": "documented_downloader_use_specific_permission_pending", "credit": "xlenore and contributors; PSX Datacenter; gvcover.top; imkira3; waifu2x; artwork rights holders", "url": "https://github.com/xlenore/ps2-covers"},
+  "luden": {"enabled": true, "kind": "external_navigation_only", "status": "archival_collection_permission_pending", "credit": "Luden02; OPL Manager; respective rights holders", "url": "https://github.com/Luden02/psx-ps2-opl-art-database"},
+  "libretro-art": {"enabled": true, "kind": "external_navigation_only", "status": "permission_pending", "credit": "Libretro and respective rights holders", "url": "https://github.com/libretro-thumbnails/Sony_-_PlayStation_2"},
+  "madb": {"enabled": true, "kind": "structured_facts", "status": "CC-BY-4.0-compatible-local", "credit": "Agency for Cultural Affairs, MADB Lab; Media Arts Database contributors; RCGS Collection when applicable", "url": "https://mediag.bunka.go.jp/madb_lab/user_terms/"},
+  "gdx": {"enabled": true, "kind": "structured_facts", "status": "corroborated_facts_local", "credit": "GDX-X; Redump; PlayStation Datacenter; ScreenScraper", "url": "https://github.com/GDX-X/OPL-Games-Infos-Database-Project"},
+  "gamedb": {"enabled": true, "kind": "structured_facts", "status": "corroborated_facts_local", "credit": "Niema Moshiri y colaboradores; GameFAQs; MiSTer Addons; PlayStation Datacenter; Redump; VGCollect", "url": "https://github.com/niemasd/GameDB-PS2"},
+  "psxdc": {"enabled": true, "kind": "structured_facts", "status": "corroborated_facts_local", "credit": "PlayStation Datacenter y colaboradores", "url": "https://psxdatacenter.com/main.html"},
+  "rcgs": {"enabled": true, "kind": "structured_facts", "status": "CC0-1.0", "credit": "RCGS Collection — Ritsumeikan Center for Game Studies, Ritsumeikan University", "url": "https://collection.rcgs.jp/page/about"},
+  "wikipedia": {"enabled": true, "kind": "structured_facts", "status": "CC-BY-SA-4.0", "credit": "Wikipedia y sus colaboradores", "url": "https://en.wikipedia.org/wiki/List_of_PlayStation_2_games"},
+  "tom": {"enabled": true, "kind": "structured_facts", "status": "GPL-3.0-upstream-pending", "credit": "Tom-Bruise; Veritas83 / VTSTech; ScreenScraper", "url": "https://github.com/Tom-Bruise/PS2-OPL-CFG-Database"}
+}

@@ -2,19 +2,30 @@
 
 El catálogo privado de revisión se cruzó con las siguientes fuentes. Enumerarlas no constituye autorización para redistribuir sus datos, ni confirma exactitud por edición o disponibilidad de imágenes.
 
+La beta pública usa solo PCSX2, Wikidata, MADB, GDX-X, GameDB-PS2, PlayStation Datacenter, RCGS Collection, Wikipedia y Tom-Bruise (`config/public-beta.json`, decisión del mantenedor del 27-12-2026). No incluye carátulas ni enlaces de xlenore, Luden02 o Libretro. Donde la tabla dice «beta privada», describe la revisión local.
+
 | Fuente | Estado / condición |
 |---|---|
-| [PCSX2 GameIndex](https://github.com/PCSX2/pcsx2) | Revisión de cumplimiento de licencia GPL-3.0+ y avisos antes de distribuir el snapshot. |
-| [Tom-Bruise OPL CFG](https://github.com/Tom-Bruise/PS2-OPL-CFG-Database) | Licencia del repositorio GPL-3.0; se deben verificar los derechos de las fuentes anteriores. |
-| [GDX OPL Games Infos](https://github.com/GDX-X/OPL-Games-Infos-Database-Project) | El autor permite usos en proyectos PS2 y solicita crédito; revisar derechos subyacentes de ScreenScraper, PSXDatacenter y Redump. |
-| [GameDB-PS2](https://github.com/niemasd/GameDB-PS2) | Comprobar licencia, fuentes y redistribución. |
+| [PCSX2 GameIndex](https://github.com/PCSX2/pcsx2/blob/master/bin/resources/GameIndex.yaml) | El repositorio usa GPL-3.0. La respuesta favorable documentada cubre la solicitud sobre identidad (serial, título y región). La beta privada conserva estos campos, licencias y créditos; los derechos de SonyIndex, SerialStation, PlayStation Datacenter y Redump siguen en revisión para producción. |
+| [PlayStation Datacenter](https://psxdatacenter.com/) | Colección de preservación con reconocimiento solicitado y límites de titularidad. La beta conserva la atribución de PCSX2 y hechos expresamente rotulados y contrastados de sus fichas PS2. |
+| [Tom-Bruise OPL CFG](https://github.com/Tom-Bruise/PS2-OPL-CFG-Database) | Licencia del repositorio GPL-3.0; datos ampliados con ScreenScraper, que se describe como redistribución libre Creative Commons sin precisar la variante. Uso con crédito decidido por el mantenedor el 26-12-2026; solo máximos de jugadores sin contrastar. |
+| [GDX OPL Games Infos](https://github.com/GDX-X/OPL-Games-Infos-Database-Project) | Permiso del mantenedor para metadatos seleccionados JSON no comerciales. Revisión local de hechos contrastados con PlayStation Datacenter; ScreenScraper y Redump pendientes para el resto. |
+| [GameDB-PS2](https://github.com/niemasd/GameDB-PS2) | GPL-3.0 y permiso del mantenedor para republicar con créditos. Revisión local de hechos contrastados con PlayStation Datacenter. Derechos anteriores pendientes en GameFAQs, MiSTer Addons, Redump y VGCollect para otros datos. |
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) | Datos estructurados CC0; comprobar identificación de título/edición. |
-| [LaunchBox](https://gamesdb.launchbox-app.com/) | No se confirmó permiso de redistribución de la exportación. |
-| [Histórico de puntuaciones](https://github.com/ChristopherSJames/Video-Game-Releases-DEC-2016) | Permiso pendiente para la redistribución de datos históricos. |
-| [xlenore covers](https://github.com/xlenore/ps2-covers), [Luden02 art](https://github.com/Luden02/psx-ps2-opl-art-database), [Libretro thumbnails](https://github.com/libretro-thumbnails/Sony_-_PlayStation_2) | No se incluyen imágenes. Permisos de titulares y uso de URLs pendientes. |
-| [MobyGames](https://www.mobygames.com/api/subscribe/) | Restricciones de redistribución; no agregar nuevas importaciones sin permiso. |
-| [ScreenScraper](https://www.screenscraper.fr/webapi2.php) | Requiere credenciales y condiciones de integración; solicitar autorización para catálogo centralizado. |
+| [RCGS Collection](https://collection.rcgs.jp/page/about) | Metadatos bibliográficos CC0; revisión local de fechas, máximos registrados y créditos explícitos de desarrollo identificados por paquete PS2 japonés. Se conserva atribución, recurso original y modificación. |
+| [Wikipedia](https://en.wikipedia.org/wiki/List_of_PlayStation_2_games) | CC BY-SA 4.0. Fechas y desarrolladores de las listas de juegos en inglés y japonés, sin contrastar y con enlace a la revisión exacta. La beta pública conserva la atribución y ofrece esos datos bajo la misma licencia. |
+| [LaunchBox](https://gamesdb.launchbox-app.com/) | La documentación de LaunchBox explica el uso de metadatos en la biblioteca local. El alcance de la exportación JSON pública permanece pendiente. [Documentación](https://feedback.launchbox-app.com/en/help/articles/7997304-using-games-database-media-in-launchbox). |
+| [Histórico de puntuaciones](https://github.com/ChristopherSJames/Video-Game-Releases-DEC-2016) | El repositorio de análisis declara MIT. Su CSV procede de un [dataset de Kaggle](https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings) que incluye calificaciones de Metacritic. Falta acreditar los derechos de esos datos originales. |
+| [xlenore covers](https://github.com/xlenore/ps2-covers#pcsx2-setup) | Documenta las rutas de carátulas para descargadores. Se conservan los enlaces 2D/3D existentes en la beta privada de revisión. Los permisos específicos de OPC2 y de titulares de arte permanecen pendientes. |
+| [Luden02 art](https://github.com/Luden02/psx-ps2-opl-art-database) | Archivo de OPL Manager con derechos de los titulares identificados en su README. La beta mantiene enlaces de navegación al sitio de origen. |
+| [Libretro database](https://github.com/libretro/libretro-database/blob/master/LICENSE) | El repositorio declara CC BY-SA 4.0. La revisión utiliza su DAT para la correspondencia por serial de imágenes. Falta verificar los derechos de los datos anteriores y las obligaciones de atribución y compartir igual aplicables a una transformación distribuida. |
+| [Libretro thumbnails](https://github.com/libretro-thumbnails/Sony_-_PlayStation_2) | Su [README general](https://github.com/libretro-thumbnails/libretro-thumbnails/blob/master/README.md#credits) identifica aportes de desarrolladores, editores y terceros. La beta mantiene enlaces de navegación de revisión. |
+| [MobyGames](https://www.mobygames.com/api/subscribe/) | Sus condiciones requieren atribución y restringen el reempaquetado y la reventa de datos. Sin importación directa vigente. |
+| [ScreenScraper](https://www.screenscraper.fr/webapi2.php) | Documenta integración en aplicaciones gratuitas y credenciales para desarrolladores. Falta confirmar el alcance específico de distribución mediante catálogo JSON centralizado. Proveedor anterior de Tom-Bruise y GDX. |
+| [IGDB](https://api-docs.igdb.com/) | La documentación permite integración no comercial bajo el acuerdo de Twitch y contempla caché para servir datos a usuarios. Pendiente confirmar la modalidad de API JSON pública descargable y la procedencia de futuras importaciones. Sin valores IGDB en el catálogo vigente. |
 
-La demo se genera exclusivamente con datos ficticios. Ni los snapshots de importación ni el catálogo de revisión van al repositorio público.
+La demo se genera exclusivamente con datos ficticios. Ni los snapshots de importación ni el catálogo de revisión van al repositorio público; de los datos reales, solo la beta pública generada.
+
+Revisión documental del 20-12-2026: Wikidata CC0 continúa siendo la fuente admitida para sus campos estructurados registrados. La licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) de Libretro Database y la MIT del repositorio de análisis histórico quedaron identificadas en la revisión. La autorización aplicable a todos los datos importados de esas fuentes sigue pendiente. La política vigente de beta y producción conserva sus decisiones anteriores.
 
 **Licencia y aprobación:** la licencia PolyForm Noncommercial 1.0.0 cubre solamente el código original y su documentación, no los datos, juegos, marcas e imágenes de terceros. Antes de producir el catálogo público, documentar autorizaciones concretas por fuente y URL multimedia, conservar atribuciones y avisos aplicables y registrar el hash de la versión aprobada.

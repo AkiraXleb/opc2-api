@@ -1,0 +1,2 @@
+# Notices are verified by SHA-256: keep their bytes unchanged on every system.
+licenses/* -text

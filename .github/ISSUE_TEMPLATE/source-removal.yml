@@ -1,0 +1,58 @@
+name: Quiero darme de baja / Opt out as a source
+description: Solo para quienes crearon o mantienen una fuente usada por OPC2 API. For creators or maintainers of a source we use.
+title: "[Baja / Opt-out]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este formulario es solo para los creadores o responsables de una fuente. Retiraremos tus datos y enlaces del catálogo aunque no des un motivo.
+        This form is only for creators or maintainers of a source. We will remove your data and links even if you give no reason.
+
+        No publiques datos personales ni documentos confidenciales. / Do not post personal data or confidential documents.
+  - type: input
+    id: source
+    attributes:
+      label: Tu repositorio o fuente (URL) / Your repository or source (URL)
+      placeholder: https://github.com/usuario/repositorio
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: ¿Qué quieres retirar? / What should be removed?
+      options:
+        - Todo / Everything
+        - Solo una parte (explícala abajo) / Only a part (explain below)
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Motivo / Reason
+      options:
+        - No quiero participar / I prefer not to take part
+        - Licencia o derechos / License or rights
+        - Datos incorrectos o desactualizados / Wrong or outdated data
+        - Otro / Other
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Explicación (opcional) / Explanation (optional)
+    validations:
+      required: false
+  - type: input
+    id: proof
+    attributes:
+      label: ¿Cómo comprobamos que eres responsable? / How can we verify it?
+      description: Si abres esta solicitud con la cuenta propietaria del repositorio, déjalo vacío. / Leave it empty if you are using the account that owns the repository.
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmación / Confirmation
+      options:
+        - label: Soy el creador o responsable de esta fuente. / I created or maintain this source.
+          required: true

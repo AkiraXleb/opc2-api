@@ -5,6 +5,7 @@ __pycache__/
 .env.*
 *.token
 public/
+public-beta/
 review/
 imports/
 cache-opc2/

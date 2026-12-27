@@ -1,0 +1,588 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "wikidata",
+      "match": "wikidata_entity",
+      "status": "approved",
+      "license": "CC0-1.0",
+      "fields": [
+        "developers",
+        "release_date",
+        "release_date_scope",
+        "players"
+      ],
+      "evidence": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "credit": "Wikidata contributors",
+      "notes": "Solo datos estructurados; verificar coincidencia de edición.",
+      "worldwide_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Solo selección factual contrastada de conflictos históricos: ficha exacta de PlayStation Datacenter, fuentes previamente autorizadas, datos estructurados Wikidata CC0 y confirmación regional del editor cuando existe. Los créditos de título se atribuyen como contraste, no como alcance de edición. Sin ampliación de permisos de producción.",
+        "selection": {
+          "path": "private/conflicts-worldwide-2026-12-21/selection.json",
+          "sha256": "0084bf94ce554d9eae5f48e1a8b0be8819f9db458b56344f783bacc7d7eb0ec9"
+        },
+        "notice": {
+          "path": "licenses/Worldwide-conflicts-notice.txt",
+          "sha256": "553d6b28ccf509f0a03f7a66710643042cabd7324ff7bb1e5522979567ebe02a"
+        }
+      },
+      "followup_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Selección factual local limitada a paquetes RCGS CC0 de identidad comprobada y registros exactos PS2 contrastados con documentación primaria o Wikidata CC0. Se conserva la atribución, la evidencia contradictoria y el estado vigente de producción.",
+        "notice": {
+          "path": "licenses/Followup-conflicts-notice.txt",
+          "sha256": "0adaa7f65dbbc42d3f37f8026eecb2728468cda53f5232419a7c0ebef8f83af0"
+        },
+        "selection": {
+          "path": "private/conflicts-followup-2026-12-22/conflict-selection.json",
+          "sha256": "a73668e0d5a5d7a88828e9154796c7e12feabda49ce5cf3f867e4093f8fea186"
+        }
+      },
+      "serial_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "release_date",
+          "release_date_scope",
+          "players"
+        ],
+        "permission_notes": "Selección local de hechos procedentes de fichas exactas PlayStation Datacenter y declaraciones estructuradas Wikidata CC0, contrastados por serial/mercado con fichas de publicación y comunicados originales. Los enlaces de contraste no amplían los derechos de las fuentes consultadas. Mantener estados de producción.",
+        "notice": {
+          "path": "licenses/Serial-conflicts-notice.txt",
+          "sha256": "796e4c21b89e84a7023607860c1f28e7743f2e8176a62e581df02d21fc0d4ee4"
+        },
+        "selection": {
+          "path": "private/conflicts-serial-2026-12-22/selection.json",
+          "sha256": "a791460557aa54d1fa416e46cd159a61bde6e24c2ca3f9bca54b470555ec1110"
+        }
+      }
+    },
+    {
+      "id": "pcsx2",
+      "url": "https://github.com/PCSX2/pcsx2/blob/master/bin/resources/GameIndex.yaml",
+      "status": "pending",
+      "license": "GPL-3.0-or-later (proyecto)",
+      "fields": [
+        "serial",
+        "name",
+        "region"
+      ],
+      "evidence": "https://pcsx2.net/intellectualproperty/",
+      "credit": "PCSX2 y fuentes citadas en GameIndex",
+      "notes": "Respuesta favorable recibida 2026-12-20 sobre serial, nombre y región. Alcance de derechos de fuentes anteriores pendiente; no habilitar producción.",
+      "maintainer_response": "positive",
+      "upstream_review": "pending"
+    },
+    {
+      "id": "gamedb",
+      "url": "https://github.com/niemasd/GameDB-PS2",
+      "status": "pending",
+      "license": "GPL-3.0",
+      "fields": [
+        "developers",
+        "release_date",
+        "release_date_scope"
+      ],
+      "evidence": "https://github.com/niemasd/GameDB-PS2/blob/main/LICENSE",
+      "credit": "Niema Moshiri y colaboradores; GameFAQs; MiSTer Addons; PlayStation Datacenter; Redump; VGCollect",
+      "notes": "Solo revisión privada de la selección contrastada por serial, título, región y valor. Producción y resto de datos pendientes.",
+      "maintainer_response": "positive",
+      "upstream_review": "partial_psxdc_factual",
+      "local_review": {
+        "status": "approved",
+        "scope": "psxdc_corroborated",
+        "provider_url": "https://github.com/niemasd/GameDB-PS2",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "permission_notes": "Autorización del mantenedor para republicar bajo GPL-3.0 con créditos; derechos de origen pendientes fuera del contraste PSX Datacenter. Revisión adicional: créditos de desarrollo explícitos y coincidentes en ambas bases cuando el candidato histórico coincide exactamente con el editor de la ficha; los conflictos quedan registrados en private/rcgs-direct-2026-12-21/historical-conflicts.json.",
+        "permission_record": "private/respuestas-permisos.md",
+        "fields": [
+          "developers",
+          "release_date",
+          "release_date_scope"
+        ],
+        "selection": {
+          "path": "private/rcgs-direct-2026-12-21/corroborated-selection.json",
+          "sha256": "fcede1a1f579c93374f356951c84456d71a251f927b8479affd929de4a64795d"
+        },
+        "notice": {
+          "path": "licenses/PS2-corroborated-notice.txt",
+          "sha256": "9c98570f809fc40dc5d0b3ac9b075d9eb3956392c44893cbf6b89df1910581d6"
+        }
+      },
+      "worldwide_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "fields": [
+          "developers",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Solo selección factual contrastada de conflictos históricos: ficha exacta de PlayStation Datacenter, fuentes previamente autorizadas, datos estructurados Wikidata CC0 y confirmación regional del editor cuando existe. Los créditos de título se atribuyen como contraste, no como alcance de edición. Sin ampliación de permisos de producción.",
+        "selection": {
+          "path": "private/conflicts-worldwide-2026-12-21/selection.json",
+          "sha256": "0084bf94ce554d9eae5f48e1a8b0be8819f9db458b56344f783bacc7d7eb0ec9"
+        },
+        "notice": {
+          "path": "licenses/Worldwide-conflicts-notice.txt",
+          "sha256": "553d6b28ccf509f0a03f7a66710643042cabd7324ff7bb1e5522979567ebe02a"
+        }
+      },
+      "followup_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Selección factual local limitada a paquetes RCGS CC0 de identidad comprobada y registros exactos PS2 contrastados con documentación primaria o Wikidata CC0. Se conserva la atribución, la evidencia contradictoria y el estado vigente de producción.",
+        "notice": {
+          "path": "licenses/Followup-conflicts-notice.txt",
+          "sha256": "0adaa7f65dbbc42d3f37f8026eecb2728468cda53f5232419a7c0ebef8f83af0"
+        },
+        "selection": {
+          "path": "private/conflicts-followup-2026-12-22/conflict-selection.json",
+          "sha256": "a73668e0d5a5d7a88828e9154796c7e12feabda49ce5cf3f867e4093f8fea186"
+        }
+      },
+      "serial_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Selección local de hechos procedentes de fichas exactas PlayStation Datacenter y declaraciones estructuradas Wikidata CC0, contrastados por serial/mercado con fichas de publicación y comunicados originales. Los enlaces de contraste no amplían los derechos de las fuentes consultadas. Mantener estados de producción.",
+        "notice": {
+          "path": "licenses/Serial-conflicts-notice.txt",
+          "sha256": "796e4c21b89e84a7023607860c1f28e7743f2e8176a62e581df02d21fc0d4ee4"
+        },
+        "selection": {
+          "path": "private/conflicts-serial-2026-12-22/selection.json",
+          "sha256": "a791460557aa54d1fa416e46cd159a61bde6e24c2ca3f9bca54b470555ec1110"
+        }
+      }
+    },
+    {
+      "id": "tom",
+      "url": "https://github.com/Tom-Bruise/PS2-OPL-CFG-Database",
+      "status": "pending",
+      "license": "GPL-3.0",
+      "fields": [
+        "developers",
+        "players",
+        "rating",
+        "release_date",
+        "release_date_scope"
+      ],
+      "evidence": "https://github.com/Tom-Bruise/PS2-OPL-CFG-Database",
+      "credit": "Tom-Bruise y ScreenScraper",
+      "notes": "Permisos de redistribución de datos enriquecidos pendientes."
+    },
+    {
+      "id": "gdx",
+      "url": "https://github.com/GDX-X/OPL-Games-Infos-Database-Project",
+      "status": "pending",
+      "license": "Permiso específico para metadatos seleccionados de proyectos PS2 no comerciales",
+      "fields": [
+        "developers",
+        "players",
+        "rating",
+        "release_date",
+        "release_date_scope"
+      ],
+      "evidence": "https://github.com/GDX-X/OPL-Games-Infos-Database-Project/issues/2",
+      "credit": "GDX-X; Redump; PlayStation Datacenter; ScreenScraper",
+      "notes": "Solo revisión privada de la selección contrastada por serial, título, región y valor. Producción y resto de datos pendientes.",
+      "maintainer_response": "positive",
+      "upstream_review": "partial_psxdc_factual",
+      "local_review": {
+        "status": "approved",
+        "scope": "psxdc_corroborated",
+        "provider_url": "https://github.com/GDX-X/OPL-Games-Infos-Database-Project",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "permission_notes": "Permiso del mantenedor para metadatos seleccionados JSON de proyectos PS2 no comerciales; derechos de origen pendientes fuera del contraste PSX Datacenter. Revisión adicional: créditos de desarrollo explícitos y coincidentes en ambas bases cuando el candidato histórico coincide exactamente con el editor de la ficha; los conflictos quedan registrados en private/rcgs-direct-2026-12-21/historical-conflicts.json.",
+        "permission_record": "private/respuestas-permisos.md",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "selection": {
+          "path": "private/rcgs-direct-2026-12-21/corroborated-selection.json",
+          "sha256": "fcede1a1f579c93374f356951c84456d71a251f927b8479affd929de4a64795d"
+        },
+        "notice": {
+          "path": "licenses/PS2-corroborated-notice.txt",
+          "sha256": "9c98570f809fc40dc5d0b3ac9b075d9eb3956392c44893cbf6b89df1910581d6"
+        }
+      },
+      "worldwide_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Solo selección factual contrastada de conflictos históricos: ficha exacta de PlayStation Datacenter, fuentes previamente autorizadas, datos estructurados Wikidata CC0 y confirmación regional del editor cuando existe. Los créditos de título se atribuyen como contraste, no como alcance de edición. Sin ampliación de permisos de producción.",
+        "selection": {
+          "path": "private/conflicts-worldwide-2026-12-21/selection.json",
+          "sha256": "0084bf94ce554d9eae5f48e1a8b0be8819f9db458b56344f783bacc7d7eb0ec9"
+        },
+        "notice": {
+          "path": "licenses/Worldwide-conflicts-notice.txt",
+          "sha256": "553d6b28ccf509f0a03f7a66710643042cabd7324ff7bb1e5522979567ebe02a"
+        }
+      },
+      "followup_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Selección factual local limitada a paquetes RCGS CC0 de identidad comprobada y registros exactos PS2 contrastados con documentación primaria o Wikidata CC0. Se conserva la atribución, la evidencia contradictoria y el estado vigente de producción.",
+        "notice": {
+          "path": "licenses/Followup-conflicts-notice.txt",
+          "sha256": "0adaa7f65dbbc42d3f37f8026eecb2728468cda53f5232419a7c0ebef8f83af0"
+        },
+        "selection": {
+          "path": "private/conflicts-followup-2026-12-22/conflict-selection.json",
+          "sha256": "a73668e0d5a5d7a88828e9154796c7e12feabda49ce5cf3f867e4093f8fea186"
+        }
+      },
+      "serial_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Selección local de hechos procedentes de fichas exactas PlayStation Datacenter y declaraciones estructuradas Wikidata CC0, contrastados por serial/mercado con fichas de publicación y comunicados originales. Los enlaces de contraste no amplían los derechos de las fuentes consultadas. Mantener estados de producción.",
+        "notice": {
+          "path": "licenses/Serial-conflicts-notice.txt",
+          "sha256": "796e4c21b89e84a7023607860c1f28e7743f2e8176a62e581df02d21fc0d4ee4"
+        },
+        "selection": {
+          "path": "private/conflicts-serial-2026-12-22/selection.json",
+          "sha256": "a791460557aa54d1fa416e46cd159a61bde6e24c2ca3f9bca54b470555ec1110"
+        }
+      }
+    },
+    {
+      "id": "launchbox",
+      "url": "https://gamesdb.launchbox-app.com/",
+      "status": "pending",
+      "license": "No confirmada",
+      "fields": [
+        "developers",
+        "players",
+        "rating",
+        "release_date",
+        "release_date_scope"
+      ],
+      "evidence": "https://gamesdb.launchbox-app.com/",
+      "credit": "LaunchBox Games Database"
+    },
+    {
+      "id": "metacritic",
+      "url": "https://github.com/ChristopherSJames/Video-Game-Releases-DEC-2016",
+      "status": "pending",
+      "license": "No confirmada",
+      "fields": [
+        "rating"
+      ],
+      "evidence": "https://github.com/ChristopherSJames/Video-Game-Releases-DEC-2016",
+      "credit": "Metacritic y compilador histórico"
+    },
+    {
+      "id": "xlenore",
+      "url": "https://github.com/xlenore/ps2-covers",
+      "status": "pending",
+      "license": "Permiso de redistribución no confirmado",
+      "fields": [
+        "media.cover_2d",
+        "media.cover_3d"
+      ],
+      "evidence": "https://github.com/xlenore/ps2-covers",
+      "credit": "xlenore y titulares de las imágenes"
+    },
+    {
+      "id": "luden",
+      "url": "https://github.com/Luden02/psx-ps2-opl-art-database",
+      "status": "pending",
+      "license": "Archivo de preservación; derechos de terceros",
+      "fields": [
+        "media.cover_2d",
+        "media.cover_3d",
+        "media.background",
+        "media.logo",
+        "media.screenshots"
+      ],
+      "evidence": "https://github.com/Luden02/psx-ps2-opl-art-database",
+      "credit": "Luden02, OPL Manager y titulares"
+    },
+    {
+      "id": "libretro-dat",
+      "url": "https://github.com/libretro/libretro-database",
+      "status": "pending",
+      "license": "Revisar derechos de datos utilizados",
+      "fields": [
+        "media.cover_2d",
+        "media.screenshots"
+      ],
+      "evidence": "https://github.com/libretro/libretro-database",
+      "credit": "Libretro y Redump"
+    },
+    {
+      "id": "libretro-art",
+      "url": "https://github.com/libretro-thumbnails/Sony_-_PlayStation_2",
+      "status": "pending",
+      "license": "No confirmada para imágenes",
+      "fields": [
+        "media.cover_2d",
+        "media.screenshots"
+      ],
+      "evidence": "https://github.com/libretro-thumbnails/Sony_-_PlayStation_2",
+      "credit": "Libretro y titulares de las imágenes"
+    },
+    {
+      "id": "madb",
+      "match": "madb_package",
+      "status": "pending",
+      "license": "MADB Lab terms compatible with CC BY 4.0",
+      "fields": [
+        "release_date",
+        "release_date_scope",
+        "players",
+        "developers"
+      ],
+      "evidence": "https://mediag.bunka.go.jp/madb_lab/user_terms/",
+      "credit": "Agency for Cultural Affairs, MADB Lab; Media Arts Database contributors; RCGS Collection when applicable",
+      "notes": "Solo revisión privada. Producción pendiente. Paquetes físicos japoneses PS2: fechas explícitas, máximo registrado de jugadores y créditos de desarrollo explícitos; sin roles genéricos, clasificaciones de edad ni medios.",
+      "local_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "snapshot_date": "2026-12-21",
+        "permission_notes": "Términos oficiales revisados: atribución y descripción de cambios, compatibilidad CC BY 4.0, exclusión de derechos ajenos. Los paquetes consultados enlazan a RCGS Collection, que declara CC0 para metadatos. Fechas, máximos registrados y créditos de desarrollo explícitos del paquete exacto; conflictos históricos pendientes. No constituye autorización pública.",
+        "snapshot": {
+          "path": "private/madb-direct-2026-12-21/packages.json",
+          "sha256": "e85755ce5213797de666f15dd6af541a6e63d7ba12a24a29943684178d533209"
+        },
+        "notice": {
+          "path": "licenses/MADB-notice.txt",
+          "sha256": "b23c309cd4ca4527a34a6023e1f960d3c561c62052512d353a480765a3447ca7"
+        },
+        "players_snapshot": {
+          "path": "private/madb-direct-2026-12-21/players.json",
+          "sha256": "61e30178018983daa654f5ccea4abab831653e30076f717042b60ba7cf4d6c8a"
+        }
+      }
+    },
+    {
+      "id": "psxdc",
+      "match": "psxdc_page",
+      "status": "pending",
+      "license": "Reutilización con atribución según sitio; derechos de terceros conservados",
+      "fields": [
+        "developers",
+        "players",
+        "release_date",
+        "release_date_scope"
+      ],
+      "evidence": "https://psxdatacenter.com/main.html",
+      "credit": "PlayStation Datacenter y colaboradores",
+      "notes": "Solo revisión privada de la selección contrastada por serial, título, región y valor. Producción y resto de datos pendientes.",
+      "maintainer_response": "positive",
+      "upstream_review": "partial_psxdc_factual",
+      "local_review": {
+        "status": "approved",
+        "scope": "psxdc_corroborated",
+        "provider_url": "https://psxdatacenter.com/main.html",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "permission_notes": "La página de origen permite reutilizar contenido con crédito; la respuesta del mantenedor aclara límites de titularidad. Se admiten únicamente hechos explícitos de la ficha exacta, sin contenido creativo ni derechos de terceros. Revisión adicional: créditos de desarrollo explícitos y coincidentes en ambas bases cuando el candidato histórico coincide exactamente con el editor de la ficha; los conflictos quedan registrados en private/rcgs-direct-2026-12-21/historical-conflicts.json.",
+        "permission_record": "private/respuestas-permisos.md",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "selection": {
+          "path": "private/rcgs-direct-2026-12-21/corroborated-selection.json",
+          "sha256": "fcede1a1f579c93374f356951c84456d71a251f927b8479affd929de4a64795d"
+        },
+        "notice": {
+          "path": "licenses/PS2-corroborated-notice.txt",
+          "sha256": "9c98570f809fc40dc5d0b3ac9b075d9eb3956392c44893cbf6b89df1910581d6"
+        }
+      },
+      "worldwide_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Solo selección factual contrastada de conflictos históricos: ficha exacta de PlayStation Datacenter, fuentes previamente autorizadas, datos estructurados Wikidata CC0 y confirmación regional del editor cuando existe. Los créditos de título se atribuyen como contraste, no como alcance de edición. Sin ampliación de permisos de producción.",
+        "selection": {
+          "path": "private/conflicts-worldwide-2026-12-21/selection.json",
+          "sha256": "0084bf94ce554d9eae5f48e1a8b0be8819f9db458b56344f783bacc7d7eb0ec9"
+        },
+        "notice": {
+          "path": "licenses/Worldwide-conflicts-notice.txt",
+          "sha256": "553d6b28ccf509f0a03f7a66710643042cabd7324ff7bb1e5522979567ebe02a"
+        }
+      },
+      "followup_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Selección factual local limitada a paquetes RCGS CC0 de identidad comprobada y registros exactos PS2 contrastados con documentación primaria o Wikidata CC0. Se conserva la atribución, la evidencia contradictoria y el estado vigente de producción.",
+        "notice": {
+          "path": "licenses/Followup-conflicts-notice.txt",
+          "sha256": "0adaa7f65dbbc42d3f37f8026eecb2728468cda53f5232419a7c0ebef8f83af0"
+        },
+        "selection": {
+          "path": "private/conflicts-followup-2026-12-22/conflict-selection.json",
+          "sha256": "a73668e0d5a5d7a88828e9154796c7e12feabda49ce5cf3f867e4093f8fea186"
+        }
+      },
+      "serial_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Selección local de hechos procedentes de fichas exactas PlayStation Datacenter y declaraciones estructuradas Wikidata CC0, contrastados por serial/mercado con fichas de publicación y comunicados originales. Los enlaces de contraste no amplían los derechos de las fuentes consultadas. Mantener estados de producción.",
+        "notice": {
+          "path": "licenses/Serial-conflicts-notice.txt",
+          "sha256": "796e4c21b89e84a7023607860c1f28e7743f2e8176a62e581df02d21fc0d4ee4"
+        },
+        "selection": {
+          "path": "private/conflicts-serial-2026-12-22/selection.json",
+          "sha256": "a791460557aa54d1fa416e46cd159a61bde6e24c2ca3f9bca54b470555ec1110"
+        }
+      }
+    },
+    {
+      "id": "rcgs",
+      "match": "rcgs_package",
+      "status": "pending",
+      "license": "CC0-1.0",
+      "fields": [
+        "developers",
+        "players",
+        "release_date",
+        "release_date_scope"
+      ],
+      "evidence": "https://collection.rcgs.jp/page/about",
+      "credit": "RCGS Collection — Ritsumeikan Center for Game Studies, Ritsumeikan University",
+      "notes": "Metadatos directos de paquetes físicos PS2 japoneses. Selección local únicamente; producción pendiente. No incluye imágenes ni clasificación por edades.",
+      "local_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-21",
+        "permission_notes": "El catálogo oficial autoriza todos sus metadatos bajo CC0; pide fuente, enlace al recurso original y declaración de cambios. Selección directa de hechos por modelo, título/edición, plataforma y lugar de publicación, conservando conflictos y datos previamente autorizados.",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "selection": {
+          "path": "private/rcgs-direct-2026-12-21/selection.json",
+          "sha256": "07b5c4918fdf182826fcd5740483b98ab18168090e4a633a27fe397f1f398d19"
+        },
+        "notice": {
+          "path": "licenses/RCGS-notice.txt",
+          "sha256": "bd882a9b0ace2c295f7040dc1c11d14dff1560ff8eda6f17dc6642517d2ae3fb"
+        }
+      },
+      "followup_review": {
+        "status": "approved",
+        "reviewed_by": "Revisión local OPC2 API autorizada por AkiraXleb",
+        "checked_on": "2026-12-22",
+        "fields": [
+          "developers",
+          "players",
+          "release_date",
+          "release_date_scope"
+        ],
+        "permission_notes": "Selección factual local limitada a paquetes RCGS CC0 de identidad comprobada y registros exactos PS2 contrastados con documentación primaria o Wikidata CC0. Se conserva la atribución, la evidencia contradictoria y el estado vigente de producción.",
+        "notice": {
+          "path": "licenses/Followup-conflicts-notice.txt",
+          "sha256": "0adaa7f65dbbc42d3f37f8026eecb2728468cda53f5232419a7c0ebef8f83af0"
+        },
+        "selection": {
+          "path": "private/conflicts-followup-2026-12-22/rcgs-selection.json",
+          "sha256": "539cf9f3a27cd447e307d2ead3fc9b4222db464bfaa62275d56feade99e5710d"
+        }
+      }
+    },
+    {
+      "id": "wikipedia",
+      "match": "wikipedia_revision",
+      "status": "pending",
+      "license": "CC-BY-SA-4.0",
+      "fields": [
+        "developers",
+        "release_date",
+        "release_date_scope"
+      ],
+      "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Wikipedia y sus colaboradores",
+      "notes": "Solo beta privada, rotulado sin contrastar. Producción pendiente: revisar atribución y compartir igual."
+    }
+  ]
+}

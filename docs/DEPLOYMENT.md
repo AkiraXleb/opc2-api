@@ -2,19 +2,16 @@
 
 ## 1. GitHub
 
-Crear un repositorio vacío llamado `opc2-api`, sin inicializar README. Descomprimir este paquete y abrir PowerShell en la carpeta que contiene README.md. Sustituir TU_USUARIO por el usuario real en config/project.json, propiedad github_repository, por ejemplo `"TU_USUARIO/opc2-api"`. Mantener public_catalog_enabled en false.
+Antes de preparar una publicación, confirmar con el mantenedor la copia de trabajo, la rama y el remoto del repositorio `opc2-api`. Abrir PowerShell en la carpeta que contiene README.md. Mantener `public_catalog_enabled` en `false` mientras se revisan los permisos.
 
 ```powershell
-git init
-git add .
 git status --short
-git commit -m "Initial OPC2 API repository"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/opc2-api.git
-git push -u origin main
+git branch --show-current
+git remote -v
+git status --ignored --short
 ```
 
-Asegúrate de que no aparezcan `review/`, `imports/`, credenciales o archivos de producción privados en git status. No uses git add -f. El paquete no contiene el catálogo privado. La API previa sigue funcionando localmente desde su ZIP de revisión.
+Si la carpeta carece de `.git`, coordinar primero la incorporación al repositorio existente. Preparar exclusivamente archivos fuente revisados de forma individual y comprobar `git diff --cached --name-only` antes de un commit. Excluir `private/`, `review/`, `imports/`, cachés, credenciales y archivos de producción. Los avisos de terceros requeridos deben acompañar los artefactos correspondientes según sus derechos. La publicación y el despliegue requieren autorización explícita.
 
 ## 2. GitHub Actions
 
@@ -30,11 +27,23 @@ python -m pip install -r requirements.txt && python scripts/prepare_site.py --mo
 
 Directorio de salida: `public`. Configurar Python 3.12 si el entorno lo requiere. No agregar Functions. La publicación de este modo incluye solo datos ficticios, logo y Explorer.
 
-La API completa no se despliega aún. Los datos estáticos no necesitan un servidor dedicado.
+Los datos estáticos no necesitan un servidor dedicado.
+
+## Beta pública con datos reales
+
+`config/public-beta.json` enumera las fuentes incluidas. El mantenedor genera el sitio en su equipo, porque necesita las evidencias privadas:
+
+```powershell
+py scripts/build_public_beta.py
+```
+
+El resultado queda en `public-beta/`, que Git ignora. La generación se detiene si encuentra rutas privadas, correos, claves o textos de la revisión privada. Para publicarlo, reemplazar todo el contenido de la rama `gh-pages` por el de esa carpeta. En GitHub, Settings > Pages > Deploy from a branch > `gh-pages` / root.
+
+Para retirar una fuente, quitarla de `config/public-beta.json` (o marcarla `denied` en `config/source-policy.json`), regenerar y volver a publicar. Este modo no cambia `public_catalog_enabled`.
 
 ## 4. Producción (solo tras autorizar datos y medios)
 
-El mantenedor dispone de un registro privado `data/production-games.json` (mapa serial → ficha v1 validada), con fuentes por campo. Elaborar un `data/production-approval.json` a partir de `data/production-approval.example.json`. Marcar approved solamente después de revisar el conjunto exacto, registrar su SHA-256, las URLs de fuentes y las URLs multimedia con autorización explícita. Añadir los hashes de las correcciones de `corrections/approved/` que se aprobaron manualmente. No subir los archivos privados sin certeza de sus derechos. La opción `public_catalog_enabled` debe ser true de manera intencional.
+El mantenedor dispone de un registro privado `data/production-games.json` (mapa serial → ficha v1 validada), con fuentes por campo. Elaborar un `data/production-approval.json` a partir de `data/production-approval.example.json`. Marcar approved solamente después de revisar el conjunto exacto, registrar su SHA-256 y el SHA-256 de config/source-policy.json (policy_sha256), las URLs de fuentes y las URLs multimedia con autorización explícita. Añadir los hashes de las correcciones de `corrections/approved/` que se aprobaron manualmente. No subir los archivos privados sin certeza de sus derechos. La opción `public_catalog_enabled` debe ser true de manera intencional.
 
 ```powershell
 py scripts/prepare_site.py --mode production
@@ -52,3 +61,5 @@ El generador bloquea la producción si falta el registro, cambió el hash, hay f
 ## 5. Donaciones (opcional)
 
 La sección en ambos README ya está preparada. Cuando tengas un enlace de pago oficial, actualiza ambos README y copia `docs/FUNDING.example.yml` a `.github/FUNDING.yml` con una cuenta real. GitHub mostrará el botón Sponsor si está correctamente configurado. No se incluyen enlaces, cuentas de pago ni patrocinadores inventados.
+
+Antes de aprobar la producción, consultar [validación de permisos](RIGHTS.md).

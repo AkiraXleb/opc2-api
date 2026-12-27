@@ -1,0 +1,34 @@
+{
+  "uncorroborated": {
+    "enabled": true,
+    "providers": [
+      "gdx",
+      "gamedb",
+      "psxdc",
+      "wikidata",
+      "wikipedia",
+      "madb",
+      "tom"
+    ],
+    "decided_on": "2026-12-27",
+    "note": "Beta privada y beta pública. Cambiar enabled a false y ejecutar scripts/build_beta.py para volver a los datos contrastados.",
+    "selections": [
+      {
+        "path": "private/direct-sources-2026-12-27/selection.json",
+        "sha256": "484e23e31248b3b4519366c5ef05b30549d4c283e62e280dfb7579686d9eb01e"
+      },
+      {
+        "path": "private/wikidata-titles-2026-12-27/selection.json",
+        "sha256": "25dae8c2e06ae717ed19264ee24c9f24aacca6c34cb88074d577759f029995a5"
+      },
+      {
+        "path": "private/wikipedia-2026-12-27/selection.json",
+        "sha256": "6ba2bb6bac357c6d6ab71742df6113e21276dea422a14d8cd32781dc432f8491"
+      },
+      {
+        "path": "private/tom-players-2026-12-27/selection.json",
+        "sha256": "90c1458b593fe4109183df734255bda1333ccca6291244b9b71bd5a00adfeb47"
+      }
+    ]
+  }
+}

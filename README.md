@@ -20,7 +20,7 @@
 
 OPC2 API organizes game information by disc serial and relates regional editions through a normalized title catalog. It is designed to work with statically hosted JSON, without a dedicated API server or API keys in the client.
 
-The public repository is currently a **development demonstration**. The complete catalog is undergoing private review. The repository contains fictional sample records, not the full third-party catalog, and contains no game ROMs or downloaded third-party media.
+The **public beta** contains real metadata for 12,917 PS2 editions from credited sources. It is generated in the `gh-pages` branch. Values labelled "(sin contrastar)" come from a single source or an unconfirmed record, and the catalog can contain errors. It contains no covers, game ROMs or other third-party media.
 
 | Feature | Status |
 |---|---|
@@ -30,13 +30,14 @@ The public repository is currently a **development demonstration**. The complete
 | Field-level provenance and fallback media | Implemented |
 | Community correction proposals through GitHub | Ready to configure |
 | Automated demo build and tests | Implemented |
-| Public catalog and media permissions | Pending review |
+| Public beta with real metadata | Available |
+| Covers and other media | Pending permission |
 | Native OPC2 / Godot integration | Planned |
 | Gameplay videos | Planned |
 
 ## Catalog development
 
-The private review contains 12,917 edition records, 10,958 title records and 3,142 grouped editions. These are not counts of unique retail games, and do not certify the accuracy, availability or redistribution rights of every field.
+The public beta covers 12,917 editions and 11,345 title records: developers for 85.8%, player counts for 69.4% and release dates for 65.7%. These are not counts of unique retail games, and do not certify the accuracy of every field. Each record names the source of every field, and [`DATA-LICENSES.txt`](https://github.com/AkiraXleb/opc2-api/blob/gh-pages/DATA-LICENSES.txt) lists the terms of each source.
 
 ## Get started
 
@@ -54,10 +55,14 @@ Open:
 |---|---|
 | [localhost:8000/](http://localhost:8000/) | Demo homepage |
 | [localhost:8000/v2/explorer.html](http://localhost:8000/v2/explorer.html) | API Explorer 2.0 |
+| [localhost:8000/api.html](http://localhost:8000/api.html) | Human-readable API documentation |
+| [localhost:8000/fuentes.html](http://localhost:8000/fuentes.html) | Source rights and credits |
+| [localhost:8000/retirada.html](http://localhost:8000/retirada.html) | Removal requests |
 | [localhost:8000/v2/index.json](http://localhost:8000/v2/index.json) | Versioned manifest |
 | [localhost:8000/index.json](http://localhost:8000/index.json) | Compatibility API v1 |
 
 The bundled demo uses identifiers such as `DEMO-00001`, which are fictional identifiers.
+When using the private review as well, serve the demo on a different local port, such as 8003, to keep browser storage separated by origin.
 
 ### Offline client
 
@@ -68,6 +73,8 @@ python scripts/catalog_v2.py --cache cache-opc2 get DEMO-00001
 
 After synchronization, the Python client can read cached metadata without a network connection. The browser Explorer can cache the catalog, subject to browser storage and service-worker availability. External media are not cached for offline use.
 
+The private beta requires a current manifest during each session. To query it locally, run `python scripts/catalog_v2.py --cache cache-opc2/beta get SLUS-21050 --url http://localhost:8002/v2/` while the beta server is running. A known incomplete update blocks use of stale cached metadata.
+
 ## Community corrections
 
 A correction can be proposed through a GitHub Issue. From the Explorer, configure the repository slug in `config/project.json` to enable a prefilled GitHub issue. Users review the proposal and submit it with their GitHub account.
@@ -76,11 +83,17 @@ Corrections are **never applied directly from an Issue**. Maintainers check the 
 
 ## Deployment and data rights
 
-GitHub Actions validates the demo and produces a downloadable build artifact. Static hosting can serve the generated `public/` directory. Production generation is explicitly blocked until the maintainer reviews the actual source and media permissions and records approval for the exact dataset.
+GitHub Actions validates the demo and produces a downloadable build artifact. Static hosting can serve the generated `public/` directory. The public beta uses only the sources listed in `config/public-beta.json`. Production generation is explicitly blocked until the maintainer reviews the actual source and media permissions and records approval for the exact dataset.
 
 See [deployment instructions](docs/DEPLOYMENT.md) and [source attribution](docs/SOURCES.md).
 
 OPC2 API is an independent project and is not affiliated with Sony Interactive Entertainment, PlayStation, PCSX2 or the listed metadata providers. Third-party marks and artwork belong to their respective owners.
+
+## Source credits and opt-out
+
+Every record names and links its sources. If you created or maintain a source used here, you can opt out with the
+[opt-out form](https://github.com/AkiraXleb/opc2-api/issues/new?template=source-removal.yml). A reason is optional.
+Once we confirm that you maintain the source, its data and links are removed from the catalog.
 
 ## License and credits
 
@@ -99,3 +112,7 @@ OPC2 API is developed to make PS2 library metadata accessible and easier to main
 **Donation links are not available yet.** They will be added here when an official funding account is ready. Donations are always optional and do not gate access to the software.
 
 You can also support the project by reporting incorrect data, contributing code, or starring the repository.
+
+## Source rights validation / Validación de permisos
+
+[Source policy and audit guide / Guía de auditoría](docs/RIGHTS.md). Production remains blocked pending explicit authorization.

@@ -55,7 +55,7 @@ def main():
             d=date(v["date"][:10],"%Y-%m-%d")
             if d:tmp["dates"].add(d);tmp["regions"].add(v.get("dateRegionLabel",""))
         if player(v.get("players")):tmp["players"].add(player(v.get("players")))
-    artpaths=set((root/"art-paths.txt").read_text().splitlines()); art=collections.defaultdict(dict)
+    artpaths=set((root/"art-paths.txt").read_text(encoding="utf8").splitlines()); art=collections.defaultdict(dict)
     for path in sorted(artpaths):
         parts=path.split("/")
         if len(parts)!=3 or parts[0]!="PS2":continue

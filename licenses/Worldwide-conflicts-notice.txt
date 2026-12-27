@@ -1,0 +1,7 @@
+Revisión factual de conflictos históricos de ediciones PS2 — 21-12-2026
+
+PlayStation Datacenter (https://psxdatacenter.com/main.html): identificación por serial, título y región y datos rotulados; se conserva el enlace al registro exacto y reconocimiento. Para jugadores, máximo explícito registrado incluyendo los campos de compatibilidad multitap y adaptador de red cuando aportan cifras. No se reproducen imágenes ni descripciones.
+GDX-X (https://github.com/GDX-X/OPL-Games-Infos-Database-Project) y GameDB-PS2 (https://github.com/niemasd/GameDB-PS2): datos seleccionados conforme a sus permisos anteriores, con condiciones y créditos del aviso PS2-corroborated-notice.txt. GameDB mantiene GPL-3.0.
+Wikidata contributors, datos estructurados CC0-1.0: https://www.wikidata.org/wiki/Wikidata:Data_access. Se conserva el recurso y las declaraciones utilizadas; un crédito o fecha a nivel de título se emplea solo como contraste de una ficha exacta PS2. La fecha regional procede del registro de la edición cuando Wikidata no declara mercado.
+Sony Computer Entertainment / Sony Computer Entertainment America: comunicados oficiales enlazados individualmente como corroboración factual de fechas y máximos de jugadores norteamericanos. Solo se registran los hechos ya contrastados en PSX Datacenter, sin reproducción de los comunicados.
+Los datos se seleccionaron y normalizaron por OPC2 API; los conflictos y alternativas se conservan en la evidencia privada. Aprobación local de los campos seleccionados, sin ampliar derechos de otros datos.

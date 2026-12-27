@@ -1,0 +1,6 @@
+Revisión adicional de conflictos de PS2 — 22-12-2026
+
+RCGS Collection, Ritsumeikan Center for Game Studies (CC0-1.0), https://collection.rcgs.jp/page/about. Identificación del paquete físico mediante modelo único, título y evidencia japonesa de publicación o formato NTSC J explícito. Se conservan enlaces, atribución y normalización OPC2 API.
+PlayStation Datacenter, https://psxdatacenter.com/main.html: metadatos factuales de registros exactos por serial. Los valores contrastados con publicaciones del editor, documentación del fabricante, manuales o registros bibliográficos conservan la URL de corroboración por campo. Se registran únicamente los hechos seleccionados. Los enlaces son evidencia factual; no se redistribuyen textos, manuales ni imágenes.
+Wikidata contributors: datos estructurados CC0-1.0, https://www.wikidata.org/wiki/Wikidata:Data_access. Se mantienen recursos, declaraciones y alcance del crédito. GDX-X y GameDB-PS2 conservan los avisos previos, incluido GPL-3.0 de GameDB.
+Los campos seleccionados corresponden exclusivamente a la revisión local. Los derechos de producción mantienen su estado vigente.

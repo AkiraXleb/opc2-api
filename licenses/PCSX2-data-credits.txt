@@ -1,0 +1,14 @@
+PCSX2 GameIndex — seriales, nombres y regiones.
+Fuente: https://github.com/PCSX2/pcsx2/blob/master/bin/resources/GameIndex.yaml
+Aviso GPL del proyecto: PCSX2-notice.txt; texto GPL: GPL-3.0.txt.
+Créditos originales preservados del encabezado de GameIndex:
+SonyIndex: https://web.archive.org/web/20141105075540/http://sonyindex.com/
+SerialStation: https://serialstation.com
+PlayStation Datacenter: https://psxdatacenter.com
+Redump: http://redump.org/
+Additional Games and Data by PCSX2 team.
+Wikidata contributors: https://www.wikidata.org/wiki/Wikidata:Data_access (CC0).
+OPC2 transforma los datos en JSON; no reclama autoría de las fuentes.
+Respuesta favorable de PCSX2 al uso solicitado, 20-12-2026.
+PlayStation Datacenter no presenta objeciones, advierte que no posee todos los derechos.
+Este candidato local no constituye autorización de las fuentes anteriores.

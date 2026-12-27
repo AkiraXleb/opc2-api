@@ -1,5 +1,5 @@
 """Client reference: atomic catalog sync, SHA-256 validation, offline lookup and local proposals."""
-import argparse,hashlib,json,re,os,tempfile,urllib.request
+import argparse,hashlib,json,re,os,tempfile,urllib.request,urllib.error
 from pathlib import Path
 
 def atomic(p,data):
@@ -48,23 +48,47 @@ def resolve(e,t,registry,editions):
     return g
 
 class Catalog:
-    def __init__(self,cache):self.cache=Path(cache); self.manifest=None
+    def __init__(self,cache,*,inspect_beta=False):
+        self.cache=Path(cache);self.manifest=None;self.inspect_beta=inspect_beta
     def load(self):
-        self.manifest=parse((self.cache/"index.json").read_bytes());self.validate(self.manifest);return self.manifest
+        if (self.cache/"update-pending").exists():raise ValueError("Hay una actualización pendiente; sincronice el catálogo")
+        m=parse((self.cache/"index.json").read_bytes());self.validate(m)
+        if m["mode"]=="beta" and not self.inspect_beta:raise ValueError("La beta requiere sincronizar el manifiesto vigente")
+        self.manifest=m;return m
     @staticmethod
     def validate(m):
-        if m.get("schema_version")!="2.0" or m.get("mode") not in ("review","demo","production"):raise ValueError("Esquema o modo no admitido")
+        if m.get("schema_version")!="2.0" or m.get("mode") not in ("review","demo","production","beta"):raise ValueError("Esquema o modo no admitido")
         if "sources" not in m.get("files",{}):raise ValueError("Falta registro de fuentes")
         for k,v in m["files"].items():
             h=v.get("sha256","")
             if not re.fullmatch("[a-f0-9]{64}",h) or v.get("path")!="objects/"+h+".json" or not 0<v.get("bytes",0)<=25*1024*1024:raise ValueError("Objeto inválido")
     def fetch(self,url):
-        with urllib.request.urlopen(url,timeout=20) as r:return r.read(25*1024*1024+1)
+        request=urllib.request.Request(url,headers={"Cache-Control":"no-cache"})
+        with urllib.request.urlopen(request,timeout=20) as r:return r.read(25*1024*1024+1)
     def sync(self,base):
         from urllib.parse import urlsplit
         u=urlsplit(base)
         if u.scheme!="https" and not(u.scheme=="http" and u.hostname in ("localhost","127.0.0.1","::1")):raise ValueError("Use HTTPS o localhost")
-        base=base.rstrip("/")+"/";b=self.fetch(base+"index.json");m=parse(b);self.validate(m)
+        self.manifest=None
+        base=base.rstrip("/")+"/"
+        pending=self.cache/"update-pending"
+        try:
+            b=self.fetch(base+"index.json")
+        except urllib.error.HTTPError as err:
+            if err.code not in (429,500,502,503,504):
+                atomic(pending,b"manifest unavailable\n")
+            raise
+        previous=self.cache/"index.json"
+        try:m=parse(b);self.validate(m)
+        except (ValueError,TypeError,AttributeError):
+            atomic(pending,b"invalid manifest\n")
+            raise
+        if previous.exists():
+            try:old_mode=parse(previous.read_bytes()).get("mode")
+            except (ValueError,AttributeError):old_mode=None
+            if old_mode and old_mode!=m["mode"]:raise ValueError("Use una caché independiente para cada modo")
+        if not previous.exists() or previous.read_bytes()!=b:
+            atomic(pending,b"manifest changed\n")
         downloaded=0;reused=0
         for meta in m["files"].values():
             p=self.cache/meta["path"]
@@ -73,9 +97,15 @@ class Catalog:
             if len(obj)!=meta["bytes"] or sha(obj)!=meta["sha256"]:raise ValueError("Objeto corrupto: "+meta["path"])
             parse(obj);atomic(p,obj);downloaded+=1
         # Commit manifest only when every object is available and validated.
-        atomic(self.cache/"index.json",b);self.manifest=m
+        atomic(previous,b)
+        # Keep only the verified objects referenced by the current manifest.
+        active={v["sha256"]+".json" for v in m["files"].values()}
+        for p in (self.cache/"objects").glob("*.json"):
+            if re.fullmatch(r"[a-f0-9]{64}\.json",p.name) and p.name not in active:p.unlink()
+        pending.unlink(missing_ok=True);self.manifest=m
         return {"catalog_version":m["catalog_version"],"downloaded":downloaded,"reused":reused}
     def object(self,key):
+        if (self.cache/"update-pending").exists():self.manifest=None
         if self.manifest is None:self.load()
         meta=self.manifest["files"][key];b=(self.cache/meta["path"]).read_bytes()
         if sha(b)!=meta["sha256"]:raise ValueError("Objeto local corrupto")
@@ -92,9 +122,11 @@ class Catalog:
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--cache",type=Path,default=Path("cache-opc2")); sub=p.add_subparsers(dest="cmd",required=True)
     sync=sub.add_parser("sync");sync.add_argument("url")
-    get=sub.add_parser("get");get.add_argument("serial");get.add_argument("--raw",action="store_true")
+    get=sub.add_parser("get");get.add_argument("serial");get.add_argument("--raw",action="store_true");get.add_argument("--url",help="Sincroniza antes de consultar; obligatorio para beta")
     prop=sub.add_parser("propose");prop.add_argument("serial");prop.add_argument("field",choices=["developers","players","rating","release_date","media.cover_2d","media.cover_3d","media.screenshots","media.logo","media.background"]);prop.add_argument("value");prop.add_argument("source");prop.add_argument("--out",type=Path,required=True)
+    prop.add_argument("--url",help="Sincroniza antes de proponer; obligatorio para beta")
     a=p.parse_args();c=Catalog(a.cache)
+    if a.cmd!="sync" and a.url:c.sync(a.url)
     if a.cmd=="sync":result=c.sync(a.url)
     elif a.cmd=="get":result=c.get(a.serial,a.raw)
     else:

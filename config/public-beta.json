@@ -1,0 +1,6 @@
+{
+  "sources": ["pcsx2", "wikidata", "madb", "gdx", "gamedb", "psxdc", "rcgs", "wikipedia", "tom"],
+  "decided_by": "AkiraXleb",
+  "decided_on": "2026-12-27",
+  "note": "Beta pública con datos reales. Las fuentes que no figuran en la lista quedan fuera, también sus enlaces. Para retirar una fuente, quitarla de la lista y ejecutar scripts/build_public_beta.py."
+}

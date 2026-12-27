@@ -4,5 +4,6 @@
   "approved_sources": [],
   "notes": "Ejemplo no autorizado. No habilitar sin verificar los derechos de cada campo y recurso.",
   "approved_corrections": {},
-  "approved_media_urls": []
+  "approved_media_urls": [],
+  "policy_sha256": ""
 }

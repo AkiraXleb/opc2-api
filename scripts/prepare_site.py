@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 import yaml
 from build import build,serial,write,VALIDATOR,ROOT
 from build_v2 import build as build_v2
+import validate_rights as rights
+from site_pages import configure_client, write_pages
 
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -58,13 +60,17 @@ def production_games(cfg):
         raise ValueError("PUBLICACIÓN BLOQUEADA: falta autorización explícita y catálogo aprobado.")
     a=load(approval)
     if a.get("approved") is not True or a.get("catalog_sha256")!=digest(cat):raise ValueError("PUBLICACIÓN BLOQUEADA: hash de catálogo no aprobado.")
+    policy_path=ROOT/"config/source-policy.json"
+    if a.get("policy_sha256")!=rights.sha(policy_path):raise ValueError("PUBLICACIÓN BLOQUEADA: política de fuentes no aprobada o modificada.")
+    policy=rights.policy(policy_path)
     allow=set(a.get("approved_sources",[]));media=set(a.get("approved_media_urls",[]))
+    if not all(https(u) for u in media):raise ValueError("URL multimedia inválida")
     if not allow or not all(https(u) for u in allow):raise ValueError("Fuentes aprobadas inválidas")
     games=load(cat)
     if not isinstance(games,dict) or not games:raise ValueError("Catálogo de producción vacío o inválido")
     for k,g in games.items():
         if serial(k)!=k or g["serial"]!=k:raise ValueError("Serial incorrecto")
-        validate_sources(g,allow,media)
+        validate_sources(g,allow,media);rights.validate_game(g,policy,media)
     approved=a.get("approved_corrections",{})
     files={p.name:p for p in (ROOT/"corrections/approved").glob("*.json")}
     if set(files)!=set(approved):raise ValueError("Correcciones pendientes de autorización o registro")
@@ -74,8 +80,25 @@ def production_games(cfg):
         if not c.get("reviewed_by") or not https(c.get("issue")) or not https(c.get("evidence")):
             raise ValueError("Falta revisión, issue o evidencia")
         if c["source"]["url"] not in allow:raise ValueError("Fuente de corrección no aprobada")
-        g=games[c["serial"]];apply_correction(g,c);validate_sources(g,allow,media)
+        g=games[c["serial"]];apply_correction(g,c);validate_sources(g,allow,media);rights.validate_game(g,policy,media)
+    production_credits(games,policy)
     return games
+
+def production_credits(games,policy):
+    used={rights.get_rule(s,policy)["id"] for g in games.values() for s in g["sources"]}
+    entries=[];files=[]
+    for r in policy["rules"]:
+        if r["id"] not in used:continue
+        entry={k:r[k] for k in ("id","credit","license","evidence")}
+        if r["id"]!="wikidata":
+            f=(ROOT/r["notice_file"]).resolve()
+            if not f.is_relative_to((ROOT/"licenses").resolve()) or not f.is_file() or rights.sha(f)!=r["notice_sha256"]:
+                raise ValueError("Aviso de licencia ausente o modificado: "+r["id"])
+            target=r["id"]+".txt"
+            if not re.fullmatch(r"[a-z0-9-]+\.txt",target):raise ValueError("ID de aviso inválido")
+            files.append((f,target));entry["notice"]="licenses/"+target
+        entries.append(entry)
+    return entries,files
 
 def write_catalog(out,games):
     groups={}
@@ -103,11 +126,18 @@ def prepare(mode,out):
             stage.mkdir();write_catalog(stage,prod)
         build_v2(stage,stage/"v2",{},[],{})
         shutil.copytree(ROOT/"templates",stage,dirs_exist_ok=True)
+        configure_client(stage,mode)
         shutil.copytree(ROOT/"assets",stage/"assets")
         for filename in ("LICENSE","NOTICE"):shutil.copy2(ROOT/filename,stage/filename)
+        entries=[]
+        if prod is not None:
+            entries,files=production_credits(prod,rights.policy(ROOT/"config/source-policy.json"))
+            write(stage/"third-party-credits.json",entries)
+            if files:
+                (stage/"licenses").mkdir()
+                for source,target in files:shutil.copy2(source,stage/"licenses"/target)
         (stage/"v2"/"repository-config.js").write_text("window.OPC2_REPOSITORY = "+json.dumps(cfg["github_repository"])+";\n",encoding="utf-8")
-        message="DEMO — datos ficticios. El catálogo real se mantiene en revisión privada." if mode=="demo" else "Catálogo autorizado para publicación."
-        (stage/"index.html").write_text(f'<!doctype html><html lang="es"><meta charset="utf-8"><title>OPC2 API</title><style>body{{background:#080e16;color:#e6eff9;font-family:system-ui;text-align:center;padding:4rem 1rem}}img{{width:min(740px,100%)}}a{{color:#7ce7e2}}</style><img src="assets/opc2-api-logo.png" alt="OPC2 API"><p>{message}</p><p><a href="v2/explorer.html">Explorer 2.0</a> · <a href="v2/index.json">Manifiesto JSON v2</a> · <a href="index.json">API v1</a></p><p>Creado por AkiraXleb · <a href="LICENSE">PolyForm Noncommercial 1.0.0</a> · <a href="NOTICE">Créditos</a></p></html>',encoding="utf-8")
+        write_pages(stage,mode,cfg["github_repository"],credits=entries)
         (stage/"_headers").write_text("/*\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n  Cache-Control: public, max-age=300\n/v2/objects/*\n  Cache-Control: public, max-age=31536000, immutable\n/v2/index.json\n  Cache-Control: no-cache\n",encoding="utf-8")
         if out.exists():shutil.rmtree(out)
         shutil.move(str(stage),str(out))

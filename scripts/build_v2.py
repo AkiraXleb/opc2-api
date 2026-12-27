@@ -59,19 +59,22 @@ def media_alt(paths,games):
         if u!=games[k]["media"].get(field):out[k][field].append(u)
     return out
 
-def build(base,out,types,paths,evidence=None):
+def build(base,out,types,paths,evidence=None,*,navigation=None):
     if out.resolve()==base.resolve():raise ValueError("Use directorio aparte para v2")
     index=load(base/"index.json");games={}
     for prefix,meta in index["groups"].items():
         b=(base/meta["path"]).read_bytes()
-        assert digest(b)==meta["sha256"]
-        games.update(json.loads(b))
-    assert len(games)==index["count"]
+        if digest(b)!=meta["sha256"]:raise ValueError("Hash inválido: "+prefix)
+        group=json.loads(b)
+        if len(group)!=meta["count"] or set(group)&set(games):raise ValueError("Grupo inválido o duplicado: "+prefix)
+        games.update(group)
+    if len(games)!=index["count"]:raise ValueError("Recuento de ediciones inválido")
     groups=title_groups(games,types,evidence or {});sources={};titles={};editions={};alts=media_alt(paths,games);stats=collections.Counter()
     for items in groups:
         items=sorted(items,key=lambda g:g["serial"]); multi=len(items)>1
         key=("title:"+norm(items[0]["name"])) if multi else ("edition:"+items[0]["serial"])
-        tid=stable_id(key);assert tid not in titles
+        tid=stable_id(key)
+        if tid in titles:raise ValueError("ID de título duplicado: "+tid)
         t=dict(id=tid,name=items[0]["name"],editions=[g["serial"] for g in items],grouping=("exact_title_gdx_corroboration" if len({devkey(g) for g in items if devkey(g)})>1 else "exact_title_developer_agreement") if multi else "standalone",defaults={},donors={},media_fallbacks={})
         if multi:
             stats["multi_edition_titles"]+=1;stats["grouped_editions"]+=len(items)
@@ -117,9 +120,10 @@ def build(base,out,types,paths,evidence=None):
             editions[s]=e
     out.mkdir(parents=True,exist_ok=True)
     manifest={"schema_version":"2.0","mode":index["mode"],"base_version":index["catalog_version"],"edition_count":len(editions),"title_count":len(titles),"files":{}}
+    if navigation is not None:manifest["navigation"]=navigation
     def write(key,obj):
         b=canonical(obj);h=digest(b);filename="objects/"+h+".json";p=out/filename;p.parent.mkdir(parents=True,exist_ok=True)
-        if not p.exists():p.write_bytes(b)
+        if not p.exists() or digest(p.read_bytes())!=h:p.write_bytes(b)
         manifest["files"][key]={"path":filename,"sha256":h,"bytes":len(b),"count":len(obj)}
     write("sources",sources)
     byprefix=collections.defaultdict(dict);byt=collections.defaultdict(dict)
@@ -133,5 +137,5 @@ def build(base,out,types,paths,evidence=None):
     print(json.dumps({"editions":len(editions),"titles":len(titles),"files":len(manifest["files"]),"bytes":sum(f["bytes"] for f in manifest["files"].values()),"stats":stats},indent=2))
     return manifest
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--base",type=Path,default=Path("review"));p.add_argument("--out",type=Path,default=Path("review/v2"));p.add_argument("--types",type=Path,default=Path("imports/edition-types.json"));p.add_argument("--art-paths",type=Path,default=Path("imports/art-paths.txt"));p.add_argument("--grouping-evidence",type=Path,default=Path("imports/grouping-evidence.json"));a=p.parse_args();build(a.base,a.out,load(a.types) if a.types.exists() else {},a.art_paths.read_text().splitlines() if a.art_paths and a.art_paths.exists() else [],load(a.grouping_evidence) if a.grouping_evidence.exists() else {})
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--base",type=Path,default=Path("review"));p.add_argument("--out",type=Path,default=Path("review/v2"));p.add_argument("--types",type=Path,default=Path("imports/edition-types.json"));p.add_argument("--art-paths",type=Path,default=Path("imports/art-paths.txt"));p.add_argument("--grouping-evidence",type=Path,default=Path("imports/grouping-evidence.json"));a=p.parse_args();build(a.base,a.out,load(a.types) if a.types.exists() else {},a.art_paths.read_text(encoding="utf8").splitlines() if a.art_paths and a.art_paths.exists() else [],load(a.grouping_evidence) if a.grouping_evidence.exists() else {})
 if __name__=="__main__":main()

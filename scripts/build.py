@@ -22,9 +22,9 @@ def serial(value):
 
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
-    content = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
-    path.write_text(content, encoding="utf-8")
-    return hashlib.sha256(content.encode()).hexdigest()
+    content = (json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    path.write_bytes(content)
+    return hashlib.sha256(content).hexdigest()
 
 def build(args):
     raw = yaml.safe_load(args.input.read_text(encoding="utf-8"))
@@ -53,7 +53,7 @@ def build(args):
             continue
         game = {
             "serial": k, "name": val["name"], "region": val.get("region"),
-            "players": {"local_max":None,"online_max":None},
+            "players": {"local_max":None,"online_max":None,"total_max":None},
             "rating":{"score":None,"source":None,"votes":None},
             "developers":[], "release_date":None, "release_date_scope":None,
             "media":{"cover_2d":None,"cover_3d":None,"screenshots":[],"background":None,"logo":None,"video_url":None},

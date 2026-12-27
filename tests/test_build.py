@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import unittest
 import tempfile
@@ -19,6 +20,8 @@ class TestBuild(unittest.TestCase):
             build(args)
             manifest=json.loads((out/"index.json").read_text())
             self.assertEqual(manifest["count"],2)
+            group=manifest["groups"]["DEMO"]
+            self.assertEqual(hashlib.sha256((out/group["path"]).read_bytes()).hexdigest(),group["sha256"])
             game=json.loads((out/"games/DEMO.json").read_text())["DEMO-00001"]
             self.assertEqual(game["rating"]["score"],93)
             self.assertIsNone(game["players"]["local_max"])

@@ -1,0 +1,6 @@
+RCGS Collection — Ritsumeikan Center for Game Studies (https://collection.rcgs.jp/).
+Metadatos bibliográficos bajo CC0 1.0: https://collection.rcgs.jp/page/about
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Consulta al SPARQL oficial: https://linkeddata.rcgs.jp/ (2026-12-21).
+OPC2 API seleccionó y normalizó fechas de publicación, máximos registrados de jugadores y créditos explícitos de desarrollo de paquetes físicos PS2 identificados por modelo, título, edición y mercado. Se conservan los enlaces a los recursos originales por campo y el registro privado de los conflictos.
+La incorporación se limita a los metadatos; las imágenes y demás contenidos creativos mantienen sus derechos.

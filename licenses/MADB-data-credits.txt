@@ -1,0 +1,13 @@
+OPC2 API — Attribution / Atribución MADB (21-12-2026)
+
+Media Arts Database (MADB), National Center for Art Research (NCAR), Independent Administrative Institution National Museum of Art, Japan.
+https://mediaarts-db.artmuseums.go.jp/
+
+Source and processing: Agency for Cultural Affairs “MADB Lab” (https://mediag.bunka.go.jp/madb_lab/). OPC2 API selected and normalized the publication dates and player maxima of identified physical PS2 packages, cross-checked product codes, and converted explicit player ranges into maximum counts. This processing was performed by OPC2 API.
+
+MADB dataset reuse terms: https://github.com/mediaarts-db/dataset/blob/main/README.md#12-データセットの権利 (free secondary reuse of metadata).
+MADB Lab terms: https://mediag.bunka.go.jp/madb_lab/user_terms/ (compatible with Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/).
+
+The reviewed package records identify Ritsumeikan Center for Game Studies (RCGS Collection) as the metadata origin. Its bibliographic metadata is available under CC0 1.0 (https://collection.rcgs.jp/page/about and https://creativecommons.org/publicdomain/zero/1.0/). The individual MADB and RCGS resource URLs are retained in each field's provenance.
+
+This notice covers the reviewed bibliographic facts only. Third-party artwork, logos, descriptive text, ratings and unrelated material retain their respective rights. The original OPC2 software license does not restrict independently licensed third-party metadata. Local review usage approved; any production publication requires a separate project approval.
